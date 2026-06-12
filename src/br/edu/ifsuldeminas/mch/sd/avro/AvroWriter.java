@@ -49,15 +49,55 @@ public class AvroWriter {
     }
 
     public static void main(String[] args) {
-        Address address = new Address("Rua Gabriel Junqueira", 20, "Centro", "37.120-000", "Paraguaçu", "MG");
-        Person  person  = new Person("Rullian Santos", "133.311.256.45", new Date(), address);
+    	
+    	    try {
+    	        Address address1 = new Address(
+    	                "Rua Gabriel Junqueira",
+    	                20,
+    	                "Centro",
+    	                "37.120-000",
+    	                "Paraguaçu",
+    	                "MG"
+    	        );
 
-        try {
-            write(person, FILE_PATH);
-            System.out.println("Objeto serializado com Avro: " + FILE_PATH);
-        } catch (IOException e) {
-            System.out.println("Erro na serialização Avro.");
-            e.printStackTrace();
-        }
-    }
+    	        Person person1 = new Person(
+    	                "Rullian Santos",
+    	                "133.311.256.45",
+    	                new Date(),
+    	                address1
+    	        );
+
+    	        write(person1, FILE_PATH);
+    	        System.out.println("Objeto 1 serializado com Avro: " + FILE_PATH);
+
+    	    } catch (IOException e) {
+    	        System.out.println("Erro na serialização do objeto 1.");
+    	        e.printStackTrace();
+    	    }
+
+    	    try {
+    	        Address address2 = new Address(
+    	                "Rua Água Limpa de Cima",
+    	                0,
+    	                "Água Limpa",
+    	                "37727-000",
+    	                "Silvianópolis",
+    	                "MG"
+    	        );
+
+    	        Person person2 = new Person(
+    	                "Carlos Eduardo de Souza Oliveira",
+    	                "165.192.776-65",
+    	                new Date(),
+    	                address2
+    	        );
+
+    	        write(person2, FILE_PATH);
+    	        System.out.println("Objeto 2 serializado com Avro: " + FILE_PATH);
+
+    	    } catch (IOException e) {
+    	        System.out.println("Erro na serialização do objeto 2.");
+    	        e.printStackTrace();
+    	    }
+    	}
 }

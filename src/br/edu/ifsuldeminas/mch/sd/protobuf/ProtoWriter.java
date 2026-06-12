@@ -7,21 +7,6 @@ import com.google.protobuf.CodedOutputStream;
 import java.io.*;
 import java.util.Date;
 
-/**
- * Serializa Person em Protocol Buffers wire format usando a biblioteca
- * protobuf-java (CodedOutputStream), sem geração de código pelo protoc.
- *
- * Schema equivalente (.proto):
- *
- *   message Address {
- *     string patio = 1;  int32 number = 2;  string neighborhood = 3;
- *     string zipCode = 4;  string city = 5;  string state = 6;
- *   }
- *   message Person {
- *     string name = 1;  string cpf = 2;
- *     int64 birthDay = 3;  Address address = 4;
- *   }
- */
 public class ProtoWriter {
 
     public static final String FILE_PATH = "person.proto.bin";
@@ -34,19 +19,14 @@ public class ProtoWriter {
     }
 
     static byte[] encodePerson(Person p) throws IOException {
-        // Serializa Address em buffer separado para calcular o tamanho (campo embutido)
         byte[] addrBytes = encodeAddress(p.getAddress());
-
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         CodedOutputStream cos = CodedOutputStream.newInstance(baos);
-
         cos.writeString(1, p.getName());
         cos.writeString(2, p.getCpf());
         cos.writeInt64(3, p.getBirthDay() != null ? p.getBirthDay().getTime() : 0L);
-        // Campo 4: Address como sub-message (wire type LEN, tag = writeByteArray)
         cos.writeByteArray(4, addrBytes);
         cos.flush();
-
         return baos.toByteArray();
     }
 
@@ -64,12 +44,20 @@ public class ProtoWriter {
     }
 
     public static void main(String[] args) {
-    	Address address = new Address("Rua Gabriel Junqueira", 20, "Centro", "37.120-000", "Paraguaçu", "MG");
-        Person  person  = new Person("Rullian Santos", "133.311.256.45", new Date(), address);
+        
+        Address address1 = new Address("Rua Gabriel Junqueira", 20, "Centro", "37.120-000", "Paraguaçu", "MG");
+        Person person1 = new Person("Rullian Santos", "133.311.256.45", new Date(), address1);
+
+        
+        Address address2 = new Address("Rua Água Limpa de Cima", 0, "Água Limpa", "37727-000", "Silvianópolis", "MG");
+        Person person2 = new Person("Carlos Eduardo de Souza Oliveira", "165.192.776-65", new Date(), address2);
 
         try {
-            write(person, FILE_PATH);
-            System.out.println("Objeto serializado com Protobuf: " + FILE_PATH);
+            write(person1, "person1.proto.bin");
+            System.out.println("Serializado: person1.proto.bin");
+
+            write(person2, "person2.proto.bin");
+            System.out.println("Serializado: person2.proto.bin");
         } catch (IOException e) {
             System.out.println("Erro na serialização Protobuf.");
             e.printStackTrace();
